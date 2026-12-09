@@ -1,0 +1,19 @@
+{
+  "name": "লাগেজ সুরক্ষা ব্যবস্থা — BCRS",
+  "short_name": "BCRS",
+  "description": "Scan, track and verify checked baggage custody at HSIA.",
+  "lang": "bn",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F1E3",
+  "theme_color": "#0A5C43",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "স্ক্যান স্টেশন", "url": "/scan" },
+    { "name": "সরাসরি মানচিত্র", "url": "/live" }
+  ]
+}

@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+/*
+  Design tokens are the standing government/civic palette used across these
+  deliverables, not a per-project choice: bottle green as the institutional
+  colour, seal gold for accents and reference marks, archive cream for paper,
+  and red reserved strictly for risk.
+*/
+@theme {
+  --color-bottle: #0A5C43;
+  --color-bottle-dk: #063527;
+  --color-bottle-lt: #E4EDE8;
+  --color-seal: #B98A2F;
+  --color-seal-lt: #F6EFDD;
+  --color-cream: #F7F1E3;
+  --color-paper: #FFFDF7;
+  --color-rule: #D8CEB6;
+  --color-ink: #1E1B16;
+  --color-ink-soft: #4A4438;
+  --color-risk: #9E2B25;
+  --color-risk-lt: #F7E9E7;
+
+  --font-sans: "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Noto Serif Bengali", "Hind Siliguri", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Depth is tinted with the institutional green, never neutral grey. */
+  --shadow-sheet: 0 1px 0 rgb(6 53 39 / 0.06), 0 10px 28px -14px rgb(6 53 39 / 0.28);
+  --shadow-lift: 0 2px 0 rgb(6 53 39 / 0.08), 0 28px 50px -22px rgb(6 53 39 / 0.55);
+}
+
+html, body, #root { height: 100%; }
+
+body {
+  /* Archive paper: cream with a faint fibre grain rather than a flat fill. */
+  background-color: var(--color-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: var(--font-display); }
+
+:focus-visible { outline: 3px solid var(--color-seal); outline-offset: 2px; }
+
+/* ── Shell ─────────────────────────────────────────────────────────────── */
+
+.shell-header {
+  background:
+    radial-gradient(120% 140% at 100% 0%, rgb(185 138 47 / 0.16), transparent 55%),
+    var(--color-bottle-dk);
+}
+.nav-tab[aria-current="page"] { background: var(--color-cream); color: var(--color-bottle-dk); }
+
+/* ── Sheets (cards) ────────────────────────────────────────────────────── */
+
+.sheet {
+  background: var(--color-paper);
+  border: 1px solid var(--color-rule);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sheet);
+}
+
+/* ── Hero + baggage tag ────────────────────────────────────────────────── */
+
+.hero-panel {
+  border-radius: 24px;
+  background:
+    radial-gradient(90% 120% at 0% 100%, rgb(10 92 67 / 0.9), transparent 60%),
+    radial-gradient(60% 80% at 100% 0%, rgb(185 138 47 / 0.22), transparent 65%),
+    var(--color-bottle-dk);
+}
+
+.bag-tag {
+  position: relative;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-radius: 22px 14px 14px 22px;
+  box-shadow: var(--shadow-lift);
+  transform: rotate(-1.2deg);
+  transition: transform 500ms cubic-bezier(.2,.8,.3,1);
+}
+.bag-tag:focus-within { transform: rotate(0deg) translateY(-2px); }
+
+/* The reinforced eyelet the tag hangs from. Its hole shows the hero behind. */
+.bag-tag-eyelet {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 26px;
+  height: 26px;
+  margin-top: -13px;
+  border-radius: 999px;
+  background: var(--color-bottle-dk);
+  box-shadow: 0 0 0 5px var(--color-seal), 0 0 0 6px rgb(0 0 0 / 0.12);
+}
+
+/* Perforation between tag body and the tear-off stub. */
+.bag-tag-perf {
+  position: relative;
+  border-left: 2px dashed var(--color-rule);
+}
+.bag-tag-perf::before,
+.bag-tag-perf::after {
+  content: "";
+  position: absolute;
+  left: -11px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: var(--color-bottle-dk);
+}
+.bag-tag-perf::before { top: -10px; }
+.bag-tag-perf::after { bottom: -10px; }
+
+.tag-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--color-rule);
+  padding: 0.15rem 0 0.35rem;
+  font-family: var(--font-mono);
+  font-size: clamp(22px, 4.2vw, 32px);
+  letter-spacing: 0.16em;
+  color: var(--color-bottle-dk);
+  outline: none;
+  transition: border-color 200ms;
+}
+.tag-input::placeholder { color: rgb(74 68 56 / 0.28); }
+.tag-input:focus { border-bottom-color: var(--color-bottle); }
+.tag-input:focus-visible { outline: none; }
+
+/* Rubber stamp that lands on the tag when the ledger answers. */
+.tag-stamp {
+  position: absolute;
+  right: 22%;
+  top: 10px;
+  pointer-events: none;
+  border: 3px double currentColor;
+  border-radius: 10px;
+  padding: 0.2rem 0.7rem;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 17px;
+  transform: rotate(-9deg);
+  mix-blend-mode: multiply;
+  opacity: 0.85;
+  animation: stamp 420ms cubic-bezier(.3,1.6,.5,1) both;
+}
+@keyframes stamp {
+  0%   { transform: rotate(-9deg) scale(2.4); opacity: 0; }
+  60%  { opacity: 0.95; }
+  100% { transform: rotate(-9deg) scale(1); opacity: 0.85; }
+}
+
+/* ── Dashboard ─────────────────────────────────────────────────────────── */
+
+/* Files closed by the operator that the passenger never confirmed. */
+.funnel-gap {
+  background: repeating-linear-gradient(-45deg, rgb(158 43 37 / 0.85) 0 4px, rgb(158 43 37 / 0.35) 4px 9px);
+}
+.funnel-bar { transform-origin: left center; animation: grow 900ms cubic-bezier(.2,.8,.3,1) both; }
+@keyframes grow { from { transform: scaleX(0); } to { transform: none; } }
+
+/* ── Footer ────────────────────────────────────────────────────────────── */
+
+.shell-footer {
+  position: relative;
+  background:
+    radial-gradient(70% 120% at 0% 100%, rgb(185 138 47 / 0.12), transparent 60%),
+    var(--color-bottle-dk);
+}
+/* The tear line of a baggage receipt along the footer's top edge. */
+.shell-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -6px;
+  height: 7px;
+  background: radial-gradient(circle at 7px 7px, var(--color-bottle-dk) 5.5px, transparent 6px) 0 0 / 14px 7px repeat-x;
+}
+
+/* ── The settlement gap ────────────────────────────────────────────────── */
+
+.gap-cell { fill: var(--color-bottle); opacity: 0.82; }
+.gap-cell[data-k="paid"] { fill: var(--color-seal); opacity: 1; }
+.gap-cell[data-k="open"] { fill: none; stroke: var(--color-ink-soft); stroke-width: 1; opacity: 0.6; }
+.gap-paid-ring { transform-box: fill-box; transform-origin: center; animation: alert 1.6s ease-out 2 600ms; }
+
+/* Numerals stay in Latin script inside data tables so figures line up with the
+   monospace column widths, even when the surrounding label is in Bengali. */
+.tabular { font-variant-numeric: tabular-nums; }
+
+/* ── Scanner ───────────────────────────────────────────────────────────── */
+
+.scanner-frame { outline: 3px solid transparent; transition: outline-color 160ms; }
+.scanner-hit { outline-color: var(--color-seal); }
+
+.scanner-corner {
+  position: absolute;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-color: var(--color-seal);
+}
+
+.scanner-beam {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--color-seal), transparent);
+  box-shadow: 0 0 14px 2px rgb(185 138 47 / 0.65);
+  animation: beam 2.2s ease-in-out infinite;
+}
+@keyframes beam {
+  0%, 100% { top: 6%; }
+  50% { top: 94%; }
+}
+
+.scanner-chip {
+  display: inline-flex;
+  align-items: center;
+  background: rgb(6 53 39 / 0.72);
+  color: var(--color-cream);
+  backdrop-filter: blur(6px);
+  padding: 0.3rem 0.65rem;
+  font-size: 12px;
+  border: 1px solid rgb(255 255 255 / 0.15);
+}
+
+.scanner-toast { animation: pop 260ms cubic-bezier(.2,1.4,.4,1); }
+@keyframes pop {
+  from { transform: translateY(8px) scale(.92); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* ── Live indicators ───────────────────────────────────────────────────── */
+
+.live-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: #3FBF7F;
+  box-shadow: 0 0 0 0 rgb(63 191 127 / 0.7);
+  animation: ping 1.8s ease-out infinite;
+}
+.live-dot[data-state="reconnecting"],
+.live-dot[data-state="connecting"] { background: var(--color-seal); animation: none; }
+@keyframes ping {
+  0%   { box-shadow: 0 0 0 0 rgb(63 191 127 / 0.65); }
+  80%  { box-shadow: 0 0 0 8px rgb(63 191 127 / 0); }
+  100% { box-shadow: 0 0 0 0 rgb(63 191 127 / 0); }
+}
+
+/* ── Journey ───────────────────────────────────────────────────────────── */
+
+.journey-fill { transition: width 900ms cubic-bezier(.3,.8,.3,1); }
+/* The part of the route not yet travelled runs like a belt toward the next stage. */
+.journey-rail-todo {
+  background: repeating-linear-gradient(90deg, var(--color-rule) 0 10px, transparent 10px 18px);
+  animation: belt 1.4s linear infinite;
+}
+@keyframes belt { to { background-position: 18px 0; } }
+.journey-node { transition: background-color 400ms, border-color 400ms, transform 400ms; }
+.journey-node[data-state="done"] { transform: scale(1.04); }
+.journey-node[data-state="next"] { animation: await 1.6s ease-in-out infinite; }
+@keyframes await {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(185 138 47 / 0.55); }
+  50%      { box-shadow: 0 0 0 7px rgb(185 138 47 / 0); }
+}
+.journey-new { animation: arrive 1.2s ease-out; }
+@keyframes arrive {
+  0%   { background: var(--color-seal-lt); }
+  100% { background: transparent; }
+}
+
+.rise { animation: rise 420ms cubic-bezier(.2,.8,.3,1) both; }
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Live map ──────────────────────────────────────────────────────────── */
+
+.map-route { fill: none; stroke: rgb(247 241 227 / 0.16); stroke-width: 2; }
+.map-route-flight { stroke-dasharray: 2 7; stroke-linecap: round; animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -18; } }
+.map-ring { transform-box: fill-box; transform-origin: center; animation: ring 900ms ease-out forwards; }
+@keyframes ring {
+  from { transform: scale(1); opacity: .9; }
+  to   { transform: scale(2.6); opacity: 0; }
+}
+.map-alert { transform-box: fill-box; transform-origin: center; animation: alert 1.4s ease-out 3; }
+@keyframes alert {
+  from { transform: scale(1); opacity: 1; }
+  to   { transform: scale(3.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanner-beam, .live-dot, .journey-node, .map-route-flight, .map-ring, .map-alert, .rise,
+  .tag-stamp, .gap-paid-ring, .journey-rail-todo, .funnel-bar {
+    animation: none !important;
+  }
+  .bag-tag { transition: none; }
+  .journey-fill { transition: none; }
+}
