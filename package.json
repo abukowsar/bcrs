@@ -1,0 +1,18 @@
+{
+  "name": "bcrs",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Baggage Custody & Redress System — HSIA",
+  "workspaces": ["server", "client"],
+  "scripts": {
+    "setup": "npm install && npm run migrate -w @bcrs/server && npm run seed -w @bcrs/server",
+    "dev:api": "npm run dev -w @bcrs/server",
+    "dev:web": "npm run dev -w @bcrs/client",
+    "build": "npm run build -w @bcrs/client && npm run build -w @bcrs/server",
+    "start": "npm start -w @bcrs/server",
+    "seed": "npm run seed -w @bcrs/server",
+    "rollup": "npm run rollup -w @bcrs/server",
+    "test:ledger": "node server/tamper-test.mjs",
+    "typecheck": "npm run typecheck -w @bcrs/server && npm run typecheck -w @bcrs/client"
+  }
+}
